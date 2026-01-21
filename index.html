@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figma Style Design Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" integrity="sha512-XcIsjKMcuVe0Ucj/xgIXQnytNwBttJbNjltBV18IOnru2lDPe9KRRyvCXw6Y5H415vbBLRm8+q6fmLUU7DfO6Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <main>
+    <!-- layer panel - all selected elements will be listed -->
+
+    <aside class="layer-panel">
+      <div class="property-block">
+        <p>Layers</p>
+        <ul class="layer-list">
+        </ul>
+      </div>  
+    </aside>
+
+    <!-- viewport - all created elements will be visible here -->
+
+    <section id="viewport"></section>
+
+    <!-- property panel - preoperies related to each layer will be shown -->
+
+    <aside class="property-panel">
+
+      <!-- position -->
+
+      <div class="property-block">
+        <p>Position</p>
+        <div class="property-input">
+          <label>X</label>
+          <input type="number" id="x">
+        </div>
+        <div class="property-input">
+          <label>Y</label>
+          <input type="number" id="y">
+        </div>
+        <div class="property-input angle">
+          <label>
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" data-fpl-icon-size="24"><path fill="var(--primary)" fill-rule="evenodd" d="M9 8.5a.5.5 0 0 0-1 0v7a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 0-1H13a4 4 0 0 0-4-4zM9 12v3h3a3 3 0 0 0-3-3" clip-rule="evenodd"></path></svg></label>
+          <input type="number" id="degree">
+        </div>
+      </div>
+
+      <!-- layout -->
+
+      <div class="property-block">
+        <p>Layout</p>
+        <div class="property-input">
+          <label>W</label>
+          <input type="number" id="w">
+        </div>
+        <div class="property-input">
+          <label>H</label>
+          <input type="number" id="h">
+        </div>
+      </div>  
+
+      <!-- appearance -->
+
+      <div class="property-block">
+        <p>Appearance</p>
+        <div class="property-input">
+          <label>Opacity</label>
+          <input type="number" id="opacity">
+        </div>
+        <div class="property-input">
+          <label>Corner Radius</label>
+          <input type="number" id="radius">
+        </div>
+        <div class="property-input">
+          <label>Fill</label>
+          <input type="color" id="color" value="#aaaaaa">          
+          <input type="text" id="color-hexa" value="#aaaaaa">
+        </div>
+      </div>
+    </aside>
+
+     <!-- toolbar - user can access this to create new elements  -->
+
+    <div class="toolbar">
+      <button type="button" data-type="rect">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" data-fpl-icon-size="24L"><path fill="var(--primary)" fill-rule="evenodd" d="M18 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1M6 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" clip-rule="evenodd" data-darkreader-inline-fill="" style="--darkreader-inline-fill: var(--darkreader-text--fpl-icon-color, var(--darkreader-text--color-icon));"></path></svg>
+      </button>
+      <button type="button" data-type="text">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" data-fpl-icon-size="24L"><path fill="var(--primary)" fill-rule="evenodd" d="M4 5.5a.5.5 0 0 1 .5-.5h14a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-1 0V6h-6v12h2.5a.5.5 0 0 1 0 1h-6a.5.5 0 0 1 0-1H11V6H5v2.5a.5.5 0 0 1-1 0z" clip-rule="evenodd" data-darkreader-inline-fill="" style="--darkreader-inline-fill: var(--darkreader-text--fpl-icon-color, var(--darkreader-text--color-icon));"></path></svg>
+      </button>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>  
+</body>
+</html>
