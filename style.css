@@ -29,16 +29,6 @@ aside {
   height: 100%;
   font-size: 11px;
 }
-#viewport {
-  width: 100%;
-}
-.rect {
-  position: absolute;
-  background-color: #aaaaaa;
-}
-.text {
-  position: absolute;
-}
 .toolbar{
   background-color: var(--white);
 }
@@ -141,6 +131,57 @@ input[type="color"]::-webkit-color-swatch {
 }
 input#color-hexa{
   width: 50px;
+}
+
+/* viewport */
+
+
+#viewport {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+.rect {
+  position: absolute;
+  background-color: #aaaaaa;
+  transform-origin: center;
+}
+.rect.selected {
+  outline: 2px solid var(--active);
+}
+.resizer {
+  width: 8px;
+  height: 8px;
+  background: var(--white);
+  border: 1px solid var(--active);
+  position: absolute;
+  display: none;
+}
+.rect.selected .resizer {
+  display: block;
+}
+.top-left {
+  top: -4px;
+  left: -4px;
+  cursor: nwse-resize;
+}
+.top-right {
+  top: -4px;
+  right: -4px;
+  cursor: nesw-resize;
+}
+.bottom-left {
+  bottom: -4px;
+  left: -4px;
+  cursor: nesw-resize;
+}
+.bottom-right {
+  bottom: -4px;
+  right: -4px;
+  cursor: nwse-resize;
+}
+.text {
+  position: absolute;
 }
 
 /* layer list */

@@ -46,7 +46,7 @@
         <div class="property-input angle">
           <label>
               <svg width="24" height="24" fill="none" viewBox="0 0 24 24" data-fpl-icon-size="24"><path fill="var(--primary)" fill-rule="evenodd" d="M9 8.5a.5.5 0 0 0-1 0v7a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 0-1H13a4 4 0 0 0-4-4zM9 12v3h3a3 3 0 0 0-3-3" clip-rule="evenodd"></path></svg></label>
-          <input type="number" id="degree">
+          <input type="number" id="rotate">
         </div>
       </div>
 
@@ -70,7 +70,7 @@
         <p>Appearance</p>
         <div class="property-input">
           <label>Opacity</label>
-          <input type="number" id="opacity">
+          <input type="number" id="opacity" min="1" max="100" step="1" style="width: 30px;">%
         </div>
         <div class="property-input">
           <label>Corner Radius</label>
@@ -78,8 +78,9 @@
         </div>
         <div class="property-input">
           <label>Fill</label>
-          <input type="color" id="color" value="#aaaaaa">          
-          <input type="text" id="color-hexa" value="#aaaaaa">
+          <input type="color" id="color" value="#aaaaaa">  
+          <span id="color-hexa"></span>        
+          <!-- <input type="text" id="color-hexa" value="#aaaaaa"> -->
         </div>
       </div>
     </aside>
