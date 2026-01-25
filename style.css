@@ -5,6 +5,7 @@
   --active:rgb(13, 153, 255);
   --primary:rgba(0, 0, 0, 0.9);
   --selected:rgb(229, 244, 255);
+  --rect-default:#aaaaaa;
 }
 *{
   box-sizing: border-box;
@@ -53,6 +54,7 @@ aside {
   right: 0;
   bottom: 10px;
   margin: 0 auto;
+  z-index: 9999;
 }
 .toolbar button {
   background-color: transparent;
@@ -76,6 +78,12 @@ aside {
 .property-block {
   padding: 1rem;
   border-bottom: 1px solid var(--border-color);
+}
+
+/* property panel */
+.panel-title {
+  font-size: 16px;
+  padding: 0 16px;
 }
 .property-block > p{
   font-weight: 600;
@@ -132,7 +140,28 @@ input[type="color"]::-webkit-color-swatch {
 input#color-hexa{
   width: 50px;
 }
-
+.element-properties,#export-panel {
+  display: none;
+}
+.page-properties .property-input{
+  background-color: #d7d7d7;
+}
+.btn-export {
+  background: #000;
+  border: 0;
+  height: 24px;
+  border-radius: 3px;
+  color: #fff;
+  text-align: center;
+  font-family: 'Inter';
+  font-size: 12px;
+  margin-right: 5px;    
+  line-height: 24px;
+  cursor: pointer;
+}
+.btn-export:active {
+  scale: .95;
+}
 /* viewport */
 
 
@@ -146,7 +175,7 @@ input#color-hexa{
   background-color: #aaaaaa;
   transform-origin: center;
 }
-.rect.selected {
+.rect.selected,.text.selected {
   outline: 2px solid var(--active);
 }
 .resizer {
@@ -157,7 +186,7 @@ input#color-hexa{
   position: absolute;
   display: none;
 }
-.rect.selected .resizer {
+.rect.selected .resizer,.text.selected .resizer {
   display: block;
 }
 .top-left {
@@ -182,6 +211,10 @@ input#color-hexa{
 }
 .text {
   position: absolute;
+  transform-origin: center;
+}
+#rect-properties,#text-properties {
+  display: none;
 }
 
 /* layer list */
@@ -194,12 +227,42 @@ input#color-hexa{
 .layer-list li {
   height: 24px;
   border-radius: 5px;
-  padding: 4px 16px;
+  padding: 4px 16px 4px 30px;
   margin-bottom: 8px;
+  position: relative;
+}
+li.layer-item button{
+  background: #ffffff;
+  border: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 25px;
+  width: 15px;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+li.layer-item button:last-child {
+  right: 5px;
 }
 .layer-list li:hover{
   background-color: var(--gray);
 }
 .layer-list li.selected {
   background-color: var(--selected);
+}
+.layer-list li::before{
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaaaaa;
+}
+.layer-list li.rect-layer::before {
+  content: "\25FC";
+}
+.layer-list li.text-layer::before {
+  content: "T";
 }
